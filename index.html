@@ -1,0 +1,2467 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nanny Danine — Jouw oppas aan huis</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-pink: #fde2e8;
+      --bg-cream: #fff9f5;
+      --card-white: #ffffff;
+      --block-mint: #7fd1c7;
+      --block-coral: #f792a8;
+      --block-yellow: #fbe29f;
+      --block-lavender: #b9b5f5;
+      --ink-dark: #2c2430;
+      --ink-muted: #5e5266;
+      --accent-hot: #e85d7d;
+      --accent-teal: #2a9d8f;
+      --radius-lg: 24px;
+      --radius-md: 16px;
+      --shadow-soft: 0 12px 30px rgba(44, 36, 48, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background-color: var(--bg-cream);
+      color: var(--ink-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    h1, h2, h3, h4, .brand-font {
+      font-family: 'Fredoka', sans-serif;
+      letter-spacing: 0.2px;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(253, 226, 232, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 2px solid rgba(255, 255, 255, 0.85);
+    }
+
+    .nav-container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.85rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-family: 'Fredoka', sans-serif;
+      font-weight: 700;
+      font-size: 1.2rem;
+      cursor: pointer;
+    }
+
+    .brand-logo {
+      height: 40px;
+      width: auto;
+      border-radius: 10px;
+      object-fit: contain;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem 0.9rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a.page-link {
+      text-decoration: none;
+      color: var(--ink-dark);
+      font-weight: 600;
+      font-size: 0.93rem;
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, color 0.2s ease;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .nav-links a.page-link:hover,
+    .nav-links a.page-link.active {
+      background: #ffffff;
+      color: var(--accent-hot);
+      box-shadow: 0 3px 10px rgba(44, 36, 48, 0.06);
+    }
+
+    .notif-pill {
+      background: var(--accent-hot);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 0.1rem 0.45rem;
+      border-radius: 999px;
+      margin-left: 0.25rem;
+      display: none;
+    }
+
+    .notif-pill.has-unread { display: inline-block; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      background: var(--accent-hot);
+      color: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(232, 93, 125, 0.28);
+      transition: transform 0.15s ease, background-color 0.2s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      transform: translateY(-2px);
+      background: #d6496a;
+    }
+
+    .btn:disabled { opacity: 0.65; cursor: not-allowed; }
+    .btn-sm { padding: 0.45rem 1.05rem; font-size: 0.92rem; }
+    .btn-secondary { background: var(--accent-teal); box-shadow: 0 6px 16px rgba(42, 157, 143, 0.25); }
+    .btn-secondary:hover:not(:disabled) { background: #218377; }
+    .btn-danger { background: #c93b5b; box-shadow: 0 4px 12px rgba(201, 59, 91, 0.25); padding: 0.45rem 0.95rem; font-size: 0.88rem; }
+    .btn-danger:hover:not(:disabled) { background: #a82d49; }
+    .btn-outline { background: #fff; color: var(--ink-dark); border: 1.5px solid #dfd3da; box-shadow: none; }
+    .btn-outline:hover:not(:disabled) { background: #fff6f8; border-color: var(--accent-hot); color: var(--accent-hot); }
+
+    main { flex: 1; }
+    .page { display: none; }
+    .page.is-visible { display: block; }
+
+    .hero {
+      background: linear-gradient(180deg, var(--bg-pink) 0%, #fff1f4 65%, var(--bg-cream) 100%);
+      padding: 3.5rem 1.25rem 3rem;
+    }
+
+    .hero-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 2.5rem;
+      align-items: center;
+    }
+
+    .badge {
+      display: inline-block;
+      background: #fff;
+      color: var(--accent-hot);
+      font-weight: 700;
+      font-size: 0.88rem;
+      padding: 0.38rem 0.95rem;
+      border-radius: 999px;
+      margin-bottom: 1rem;
+      box-shadow: 0 4px 12px rgba(44, 36, 48, 0.06);
+    }
+
+    .hero h1 { font-size: clamp(2.2rem, 4.5vw, 3.3rem); line-height: 1.12; margin-bottom: 0.65rem; }
+    .hero-motto { font-family: 'Fredoka', sans-serif; font-size: 1.3rem; color: var(--accent-hot); margin-bottom: 1rem; }
+    .hero p { font-size: 1.08rem; color: var(--ink-muted); margin-bottom: 1.5rem; max-width: 56ch; }
+    .hero-actions { display: flex; gap: 0.9rem; flex-wrap: wrap; }
+
+    .castle-card {
+      background: var(--bg-pink);
+      border-radius: var(--radius-lg);
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: var(--shadow-soft);
+      border: 4px solid #fff;
+    }
+
+    .hero-logo-img {
+      width: 210px;
+      max-width: 100%;
+      max-height: 210px;
+      object-fit: contain;
+      margin: 0 auto 0.75rem;
+      display: block;
+      border-radius: 16px;
+    }
+
+    .castle-title { font-family: 'Fredoka', sans-serif; font-size: 1.5rem; font-weight: 700; color: var(--ink-dark); }
+    .castle-sub { font-weight: 700; color: var(--accent-hot); margin-top: 0.2rem; font-size: 1rem; }
+    .castle-split { font-weight: 600; color: var(--ink-dark); margin-top: 0.3rem; font-size: 0.92rem; }
+
+    .sub-hero {
+      background: linear-gradient(180deg, var(--bg-pink) 0%, var(--bg-cream) 100%);
+      padding: 2.5rem 1.25rem 1.5rem;
+    }
+
+    .page-container {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 2rem 1.25rem 3.5rem;
+    }
+
+    .section-header { margin-bottom: 1.75rem; }
+    .section-header h1, .section-header h2 { font-size: clamp(1.8rem, 3.5vw, 2.5rem); margin-bottom: 0.4rem; }
+    .section-header p { color: var(--ink-muted); max-width: 64ch; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.5rem; }
+
+    .card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 1.75rem;
+      box-shadow: var(--shadow-soft);
+      border: 1px solid rgba(44, 36, 48, 0.05);
+    }
+
+    .card h3 { font-size: 1.35rem; margin-bottom: 0.65rem; }
+
+    .split-banner { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .split-box { border-radius: var(--radius-md); padding: 1.15rem; text-align: center; font-weight: 700; }
+    .split-me { background: #fff0f4; border: 2px solid var(--block-coral); }
+    .split-charity { background: #e8faf7; border: 2px solid var(--block-mint); }
+    .split-percent { display: block; font-family: 'Fredoka', sans-serif; font-size: 2rem; line-height: 1.1; margin-bottom: 0.25rem; }
+
+    .price-pill {
+      display: inline-block;
+      margin-top: 1rem;
+      background: var(--block-yellow);
+      color: var(--ink-dark);
+      font-weight: 700;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+    }
+
+    .lang-list { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 1rem; }
+    .lang-tag {
+      background: #f3f2ff;
+      color: var(--ink-dark);
+      border: 1.5px solid var(--block-lavender);
+      padding: 0.35rem 0.85rem;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+
+    .schedule-wrapper {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 1.5rem;
+      box-shadow: var(--shadow-soft);
+      overflow-x: auto;
+    }
+
+    table { width: 100%; border-collapse: collapse; min-width: 420px; }
+    th, td { text-align: left; padding: 0.9rem 1rem; border-bottom: 1px solid #f0e8ec; }
+    th { font-family: 'Fredoka', sans-serif; font-size: 1.05rem; color: var(--ink-dark); background: #fff6f8; }
+    tr:last-child td { border-bottom: none; }
+
+    .note-box {
+      margin-top: 1.25rem;
+      background: #fff9e6;
+      border-left: 5px solid var(--block-yellow);
+      padding: 1rem 1.25rem;
+      border-radius: 0 var(--radius-md) var(--radius-md) 0;
+      color: var(--ink-dark);
+      font-size: 0.95rem;
+    }
+
+    .booking-card {
+      background: var(--card-white);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: var(--shadow-soft);
+      max-width: 960px;
+      margin: 0 auto 1.5rem;
+    }
+
+    .calendar-wrapper {
+      background: #fffdfd;
+      border: 1.5px solid #f0e6eb;
+      border-radius: var(--radius-md);
+      padding: 1.25rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .calendar-nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 1rem; }
+    .calendar-month-title { font-family: 'Fredoka', sans-serif; font-size: 1.25rem; color: var(--ink-dark); }
+
+    .cal-nav-btn {
+      background: #fff;
+      border: 1.5px solid #e2d8de;
+      border-radius: 999px;
+      padding: 0.35rem 0.85rem;
+      font-weight: 600;
+      font-size: 0.88rem;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    .cal-nav-btn:hover { background: #fde2e8; border-color: var(--accent-hot); color: var(--accent-hot); }
+
+    .calendar-grid { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; text-align: center; }
+    .cal-head-day { font-family: 'Fredoka', sans-serif; font-weight: 600; font-size: 0.88rem; color: var(--ink-muted); padding: 0.4rem 0; }
+
+    .cal-day-cell {
+      background: #fff;
+      border: 1.5px solid #f0e6eb;
+      border-radius: 12px;
+      padding: 0.55rem 0.2rem;
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--ink-dark);
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 52px;
+      gap: 2px;
+    }
+
+    .cal-day-cell:hover:not(.is-disabled):not(.empty) { background: #ffe6ec; border-color: var(--accent-hot); color: var(--accent-hot); }
+    .cal-day-cell.is-selected { background: var(--accent-hot) !important; border-color: var(--accent-hot) !important; color: #fff !important; }
+    .cal-day-cell.is-today { border-color: var(--accent-teal); }
+    .cal-day-cell.is-disabled { background: #f9f6f8; border-color: #f0ebed; color: #c4b9c0; cursor: not-allowed; opacity: 0.6; }
+    .cal-day-cell.empty { background: transparent; border: none; cursor: default; }
+
+    .cal-busy-dot {
+      font-size: 0.68rem;
+      background: #ffe8ee;
+      color: #b52b4c;
+      padding: 0.05rem 0.38rem;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .cal-day-cell.is-selected .cal-busy-dot {
+      background: rgba(255, 255, 255, 0.25);
+      color: #fff;
+    }
+
+    .busy-slots-banner {
+      margin-top: 0.85rem;
+      padding: 0.7rem 1rem;
+      border-radius: 12px;
+      background: #fff6f8;
+      border: 1px solid #f4cdd7;
+      font-size: 0.9rem;
+      color: var(--ink-dark);
+    }
+
+    .duration-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      background: #e8faf7;
+      border: 1.5px solid var(--block-mint);
+      color: var(--accent-teal);
+      font-weight: 700;
+      font-size: 0.92rem;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      margin-top: 0.5rem;
+    }
+
+    .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 1rem; margin-top: 1rem; }
+    .form-group { display: flex; flex-direction: column; gap: 0.4rem; }
+    .form-group.full { grid-column: 1 / -1; }
+    label { font-weight: 600; font-size: 0.92rem; }
+
+    input, select, textarea {
+      font-family: inherit;
+      font-size: 0.98rem;
+      padding: 0.7rem 0.85rem;
+      border-radius: 12px;
+      border: 1.5px solid #e2d8de;
+      background: #fffdfd;
+      color: var(--ink-dark);
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent-hot); }
+
+    .confirmation {
+      display: none;
+      margin-top: 1.25rem;
+      padding: 1rem 1.25rem;
+      border-radius: var(--radius-md);
+      background: #e8faf7;
+      border: 2px solid var(--block-mint);
+      color: var(--ink-dark);
+      font-weight: 500;
+    }
+
+    .error-msg {
+      display: none;
+      margin-top: 1rem;
+      padding: 0.85rem 1.1rem;
+      border-radius: var(--radius-md);
+      background: #ffe8ee;
+      border: 1.5px solid var(--accent-hot);
+      color: #8f1d38;
+      font-weight: 600;
+      font-size: 0.92rem;
+    }
+
+    .auth-tabs {
+      display: flex;
+      gap: 0.5rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      padding: 0.5rem 1.15rem;
+      border-radius: 999px;
+      border: 1.5px solid #e2d8de;
+      background: #fff;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 0.98rem;
+      cursor: pointer;
+      color: var(--ink-dark);
+    }
+
+    .tab-btn.is-active {
+      background: var(--accent-hot);
+      border-color: var(--accent-hot);
+      color: #fff;
+    }
+
+    .item-box {
+      border: 1.5px solid #f0e6eb;
+      border-radius: var(--radius-md);
+      padding: 1.1rem 1.2rem;
+      background: #fffdfd;
+      margin-bottom: 0.9rem;
+    }
+
+    .item-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.45rem;
+    }
+
+    .status-chip {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 0.2rem 0.65rem;
+      border-radius: 999px;
+      background: #e8faf7;
+      color: var(--accent-teal);
+    }
+
+    .status-chip.on-way { background: #fff9e6; color: #9e6b00; }
+    .status-chip.delayed { background: #fff0e0; color: #b85600; }
+    .status-chip.cancelled,
+    .status-chip.closed { background: #ffe8ee; color: #a82d49; }
+
+    .staff-booking-actions {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .route-panel-box {
+      margin-top: 0.85rem;
+      padding: 1rem;
+      background: #f4faf8;
+      border: 1.5px solid var(--block-mint);
+      border-radius: var(--radius-md);
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+    }
+
+    .route-panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .route-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+      background: #4285F4;
+      color: #fff;
+      padding: 0.45rem 0.95rem;
+      border-radius: 999px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+
+    .route-link-btn:hover { background: #2b6cb0; }
+
+    .delay-inline-group {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.35rem;
+    }
+
+    .delay-min-input {
+      width: 68px;
+      padding: 0.35rem 0.5rem !important;
+      font-size: 0.88rem !important;
+      border-radius: 10px !important;
+      text-align: center;
+    }
+
+    .ticket-thread {
+      margin-top: 0.75rem;
+      padding-top: 0.75rem;
+      border-top: 1px dashed #e7dce2;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .ticket-msg {
+      padding: 0.6rem 0.85rem;
+      border-radius: 12px;
+      font-size: 0.9rem;
+      background: #f9f6f8;
+    }
+
+    .ticket-msg.staff-msg {
+      background: #fff0f4;
+      border-left: 3px solid var(--accent-hot);
+    }
+
+    .closed-ticket-notice {
+      margin-top: 0.65rem;
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: #a82d49;
+      background: #fff4f7;
+      padding: 0.55rem 0.85rem;
+      border-radius: 10px;
+    }
+
+    .reauth-box {
+      margin-top: 1rem;
+      padding: 1rem;
+      border-radius: var(--radius-md);
+      background: #fff9e6;
+      border: 1.5px solid var(--block-yellow);
+    }
+
+    .notif-banner {
+      display: none;
+      background: #fff9e6;
+      border-bottom: 2px solid var(--block-yellow);
+      padding: 0.65rem 1.25rem;
+      font-size: 0.92rem;
+    }
+
+    .notif-banner-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .staff-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.25rem;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+      padding-bottom: 1.25rem;
+      border-bottom: 1px solid #f0e8ec;
+    }
+
+    .staff-profile-box { display: flex; align-items: center; gap: 1.25rem; }
+    .staff-avatar {
+      width: 88px;
+      height: 88px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid var(--accent-hot);
+    }
+
+    .booking-meta {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 0.4rem 1rem;
+      font-size: 0.92rem;
+      color: var(--ink-muted);
+    }
+
+    .booking-meta strong { color: var(--ink-dark); }
+
+    footer {
+      text-align: center;
+      padding: 2rem 1.25rem;
+      color: var(--ink-muted);
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(44, 36, 48, 0.06);
+      background: #fff;
+    }
+
+    .footer-nav { display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 0.65rem; }
+    .footer-nav a { color: var(--ink-dark); text-decoration: none; font-weight: 600; cursor: pointer; }
+    .footer-nav a:hover { color: var(--accent-hot); }
+
+    @media (max-width: 820px) {
+      .hero-inner { grid-template-columns: 1fr; text-align: center; }
+      .hero p { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="liveAlertBanner" class="notif-banner" role="alert">
+    <div class="notif-banner-inner">
+      <span id="liveAlertText"></span>
+      <button type="button" class="btn btn-sm btn-outline" id="dismissAlertBtn">Sluiten</button>
+    </div>
+  </div>
+
+  <header>
+    <div class="nav-container">
+      <a href="#home" class="brand" onclick="openPage('home'); return false;">
+        <img src="./Logo.png" alt="Logo Nanny Danine" class="brand-logo" onerror="this.style.display='none'; document.getElementById('headerFallbackIcon').style.display='inline';" />
+        <span id="headerFallbackIcon" style="display:none;">🏰</span>
+        <span>Nanny Danine</span>
+      </a>
+      <nav class="nav-links" aria-label="Hoofdmenu">
+        <a href="#home" id="nav-home" class="page-link active" onclick="openPage('home'); return false;">Home</a>
+        <a href="#over" id="nav-over" class="page-link" onclick="openPage('over'); return false;">Over</a>
+        <a href="#beschikbaarheid" id="nav-beschikbaarheid" class="page-link" onclick="openPage('beschikbaarheid'); return false;">Beschikbaarheid</a>
+        <a href="#account" id="nav-account" class="page-link" onclick="openPage('account'); return false;">
+          Mijn Account <span id="headerNotifBadge" class="notif-pill">0</span>
+        </a>
+        <a href="#staff" id="nav-staff" class="page-link" onclick="openPage('staff'); return false;">Staff</a>
+        <a href="#boeken" id="nav-boeken" class="btn btn-sm" onclick="openPage('boeken'); return false;">Boeken</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- PAGINA 1: HOME -->
+    <section id="page-home" class="page is-visible">
+      <div class="hero">
+        <div class="hero-inner">
+          <div>
+            <span class="badge">🏡 Jouw oppas aan huis</span>
+            <h1>Nanny Danine</h1>
+            <div class="hero-motto">Jouw oppas aan huis</div>
+            <p>
+              Hoi! Ik ben Danine (14 jaar) en ik heb al veel ervaring met kinderen.
+              Met elke oppasbeurt gaat 50% naar mij en 50% naar kankeronderzoek
+              voor mijn opa. Prijzen beginnen vanaf <strong>€ 1,-</strong>.
+            </p>
+            <div class="hero-actions">
+              <a href="#boeken" class="btn" onclick="openPage('boeken'); return false;">Boek een oppasbeurt</a>
+              <a href="#account" class="btn btn-secondary" onclick="openPage('account'); return false;">Account &amp; Tickets</a>
+            </div>
+          </div>
+
+          <div class="castle-card">
+            <img src="./Logo.png" alt="Logo Nanny Danine" class="hero-logo-img" onerror="this.style.display='none';" />
+            <div class="castle-title">Nanny Danine</div>
+            <div class="castle-sub">Jouw oppas aan huis</div>
+            <div class="castle-split">50% voor mij • 50% voor kankeronderzoek</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 2: OVER -->
+    <section id="page-over" class="page">
+      <div class="sub-hero">
+        <div class="page-container" style="padding-bottom: 0.5rem;">
+          <div class="section-header">
+            <h1>Over Nanny Danine</h1>
+            <p>Jouw oppas aan huis — met aandacht voor kinderen en steun voor kankeronderzoek.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="grid-2">
+          <div class="card">
+            <h3>50% voor mij, 50% voor kankeronderzoek</h3>
+            <p>
+              Hallo, ik ben Danine. Ik ben 14 jaar en heb al veel ervaring met kinderen.
+              Ik wil graag iets terugdoen voor mijn opa die helaas is overleden aan kanker.
+              Daarom gaat 50% naar mij en 50% naar kankeronderzoek.
+            </p>
+            <div class="split-banner">
+              <div class="split-box split-me">
+                <span class="split-percent">50%</span>
+                <span>Voor mij</span>
+              </div>
+              <div class="split-box split-charity">
+                <span class="split-percent">50%</span>
+                <span>Kankeronderzoek</span>
+              </div>
+            </div>
+            <div class="price-pill">💰 De prijs begint vanaf € 1,-</div>
+          </div>
+
+          <div class="card">
+            <h3>Talen &amp; ervaring</h3>
+            <p>Met veel ervaring met kinderen zorg ik voor een gezellige en vertrouwde oppasbeurt bij jullie thuis.</p>
+            <div class="lang-list">
+              <span class="lang-tag">🇳🇱 Nederlands</span>
+              <span class="lang-tag">🇬🇧 Engels</span>
+              <span class="lang-tag">🇪🇸 Spaans</span>
+              <span class="lang-tag">🇩🇪 Duits</span>
+              <span class="lang-tag">🇮🇸 IJslands</span>
+              <span class="lang-tag">🇯🇵 Japans</span>
+              <span class="lang-tag">🤟 ASL</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 3: BESCHIKBAARHEID -->
+    <section id="page-beschikbaarheid" class="page">
+      <div class="sub-hero">
+        <div class="page-container" style="padding-bottom: 0.5rem;">
+          <div class="section-header">
+            <h1>Beschikbaarheid</h1>
+            <p>Overzicht van de tijden waarop ik beschikbaar ben voor oppas aan huis.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="schedule-wrapper">
+          <table>
+            <thead>
+              <tr><th>Dag</th><th>Tijden</th></tr>
+            </thead>
+            <tbody>
+              <tr><td><strong>Maandag</strong></td><td>15:30 tot 20:00</td></tr>
+              <tr><td><strong>Dinsdag</strong></td><td>15:30 tot 20:00</td></tr>
+              <tr><td><strong>Woensdag</strong></td><td>14:30 tot 20:00</td></tr>
+              <tr><td><strong>Donderdag</strong></td><td>13:00 tot 20:00</td></tr>
+              <tr><td><strong>Vrijdag</strong></td><td>14:30 tot 20:20</td></tr>
+              <tr><td><strong>Zaterdag</strong></td><td>09:00 tot 19:00</td></tr>
+              <tr><td><strong>Zondag</strong></td><td>09:00 tot 19:00</td></tr>
+            </tbody>
+          </table>
+          <div class="note-box">
+            <strong>Belangrijk:</strong> Houd a.u.b. rekening met dat het eerder donker wordt en mijn reistijd.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 4: BOEKEN (VEREIST ACCOUNT) -->
+    <section id="page-boeken" class="page">
+      <div class="sub-hero">
+        <div class="page-container" style="padding-bottom: 0.5rem;">
+          <div class="section-header">
+            <h1>Boeken</h1>
+            <p>Maak eerst een account aan of log in om een datum en tijdspanne te boeken.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="booking-card" id="bookingAuthGate">
+          <h2>Account vereist om te boeken</h2>
+          <p style="color: var(--ink-muted); margin-top: 0.35rem;">
+            Log in op je account of maak een nieuw account aan. Daarna kun je direct boeken en je boekingen beheren.
+          </p>
+          <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+            <button type="button" class="btn" onclick="openPage('account');">Naar account aanmaken / inloggen</button>
+          </div>
+        </div>
+
+        <div class="booking-card" id="bookingFormPanel" style="display: none;">
+          <div class="calendar-wrapper">
+            <div class="calendar-nav-bar">
+              <button type="button" class="cal-nav-btn" id="prevMonthBtn">&larr; Vorige</button>
+              <div class="calendar-month-title" id="calMonthTitle">Maand Jaar</div>
+              <button type="button" class="cal-nav-btn" id="nextMonthBtn">Volgende &rarr;</button>
+            </div>
+
+            <div class="calendar-grid">
+              <div class="cal-head-day">Ma</div>
+              <div class="cal-head-day">Di</div>
+              <div class="cal-head-day">Wo</div>
+              <div class="cal-head-day">Do</div>
+              <div class="cal-head-day">Vr</div>
+              <div class="cal-head-day">Za</div>
+              <div class="cal-head-day">Zo</div>
+            </div>
+            <div class="calendar-grid" id="calendarDaysGrid" style="margin-top: 6px;"></div>
+
+            <div id="dayBusySlotsBanner" class="busy-slots-banner">
+              Kies een datum om bezette tijden te bekijken.
+            </div>
+          </div>
+
+          <form id="bookingForm">
+            <div class="form-grid">
+              <div class="form-group full">
+                <label for="bookingDateText">Gekozen datum *</label>
+                <input type="text" id="bookingDateText" name="bookingDateText" readonly placeholder="Klik op een datum in de kalender hierboven" style="background:#fff6f8; font-weight:700; color:var(--accent-hot);" required />
+                <input type="hidden" id="selectedIsoDate" name="selectedIsoDate" />
+              </div>
+
+              <div class="form-group">
+                <label for="startTime">Begintijd *</label>
+                <select id="startTime" name="startTime" required>
+                  <option value="">Kies begintijd</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="endTime">Eindtijd *</label>
+                <select id="endTime" name="endTime" required>
+                  <option value="">Kies eindtijd</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <div class="duration-badge" id="durationBadge">
+                  ⏱️ Totale duur: <span id="durationText">Kies een begin- en eindtijd</span>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="parentName">Naam ouder / verzorger *</label>
+                <input type="text" id="parentName" name="parentName" required placeholder="Bijv. Sophie Bakker" />
+              </div>
+
+              <div class="form-group">
+                <label for="phone">Telefoonnummer (alleen cijfers) *</label>
+                <input type="tel" id="phone" name="phone" required inputmode="numeric" pattern="[0-9]+" placeholder="Bijv. 0612345678" />
+              </div>
+
+              <div class="form-group">
+                <label for="city">Plaatsnaam *</label>
+                <input type="text" id="city" name="city" required placeholder="Bijv. Ridderkerk" />
+              </div>
+
+              <div class="form-group full">
+                <label for="address">Straat, huisnummer en postcode *</label>
+                <input type="text" id="address" name="address" required placeholder="Bijv. Kerkstraat 12, 2981 AA" />
+              </div>
+
+              <div class="form-group">
+                <label for="kids">Kinderen (aantal en leeftijd) *</label>
+                <input type="text" id="kids" name="kids" required placeholder="Bijv. 1 kind (5 jaar)" />
+              </div>
+
+              <div class="form-group">
+                <label for="language">Voorkeurstaal</label>
+                <select id="language" name="language">
+                  <option value="Nederlands (Moedertaal)">Nederlands (Moedertaal)</option>
+                  <option value="Engels (Vloeiend)">Engels (Vloeiend)</option>
+                  <option value="Spaans (Vloeiend)">Spaans (Vloeiend)</option>
+                  <option value="Duits (Beginner)">Duits (Beginner)</option>
+                  <option value="IJslands (Beginner)">IJslands (Beginner)</option>
+                  <option value="Japans (Beginner)">Japans (Beginner)</option>
+                  <option value="ASL (Gebarentaal - Beginner)">ASL (Gebarentaal - Beginner)</option>
+                </select>
+              </div>
+
+              <div class="form-group full">
+                <label for="notes">Bericht (reistijd, donker worden, bijzonderheden)</label>
+                <textarea id="notes" name="notes" rows="3" placeholder="Geef eventuele info over reistijd, schemer/donker en de kinderen door."></textarea>
+              </div>
+            </div>
+
+            <div style="margin-top: 1.5rem;">
+              <button type="submit" id="submitBtn" class="btn">Verstuur aanvraag</button>
+            </div>
+
+            <div id="confirmationBox" class="confirmation" role="status"></div>
+            <div id="bookingErrorBox" class="error-msg" role="alert"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 5: MIJN ACCOUNT -->
+    <section id="page-account" class="page">
+      <div class="sub-hero">
+        <div class="page-container" style="padding-bottom: 0.5rem;">
+          <div class="section-header">
+            <h1>Mijn Account</h1>
+            <p>Maak een account aan of log in om je gegevens, meldingen, boekingen en supporttickets te beheren.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="booking-card" id="customerAuthBox">
+          <div class="auth-tabs">
+            <button type="button" class="tab-btn is-active" id="tabLoginBtn">Inloggen</button>
+            <button type="button" class="tab-btn" id="tabRegisterBtn">Account aanmaken</button>
+          </div>
+
+          <form id="customerLoginForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="custLoginEmail">E-mailadres *</label>
+                <input type="email" id="custLoginEmail" required placeholder="naam@voorbeeld.nl" />
+              </div>
+              <div class="form-group">
+                <label for="custLoginPassword">Wachtwoord *</label>
+                <input type="password" id="custLoginPassword" required placeholder="Je wachtwoord" />
+              </div>
+            </div>
+            <div style="margin-top: 1.25rem;">
+              <button type="submit" class="btn" id="custLoginBtn">Inloggen</button>
+            </div>
+          </form>
+
+          <form id="customerRegisterForm" style="display: none;">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="custRegName">Naam ouder / verzorger *</label>
+                <input type="text" id="custRegName" required placeholder="Bijv. Sophie Bakker" />
+              </div>
+              <div class="form-group">
+                <label for="custRegPhone">Telefoonnummer *</label>
+                <input type="tel" id="custRegPhone" required inputmode="numeric" pattern="[0-9]+" placeholder="0612345678" />
+              </div>
+              <div class="form-group">
+                <label for="custRegEmail">E-mailadres *</label>
+                <input type="email" id="custRegEmail" required placeholder="naam@voorbeeld.nl" />
+              </div>
+              <div class="form-group">
+                <label for="custRegPassword">Wachtwoord (min. 6 tekens) *</label>
+                <input type="password" id="custRegPassword" required minlength="6" placeholder="Kies een wachtwoord" />
+              </div>
+            </div>
+            <div style="margin-top: 1.25rem;">
+              <button type="submit" class="btn" id="custRegisterBtn">Account aanmaken</button>
+            </div>
+          </form>
+
+          <div id="customerAuthError" class="error-msg" role="alert"></div>
+        </div>
+
+        <div id="customerPortalBox" style="display: none;">
+          <div class="booking-card">
+            <div class="staff-toolbar">
+              <div>
+                <h2 id="custWelcomeTitle">Welkom</h2>
+                <p id="custCurrentEmailLabel" style="color: var(--ink-muted); font-size: 0.92rem;"></p>
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" id="customerLogoutBtn">Uitloggen</button>
+            </div>
+
+            <h3>Profiel, wachtwoord &amp; meldingen</h3>
+            <form id="profileSettingsForm" style="margin-top: 0.75rem;">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label for="profName">Naam</label>
+                  <input type="text" id="profName" required />
+                </div>
+                <div class="form-group">
+                  <label for="profPhone">Telefoonnummer</label>
+                  <input type="tel" id="profPhone" required inputmode="numeric" pattern="[0-9]+" />
+                </div>
+                <div class="form-group">
+                  <label for="profEmail">E-mailadres</label>
+                  <input type="email" id="profEmail" required />
+                </div>
+                <div class="form-group">
+                  <label for="profNewPassword">Nieuw wachtwoord (optioneel)</label>
+                  <input type="password" id="profNewPassword" minlength="6" placeholder="Laat leeg om te behouden" />
+                </div>
+                <div class="form-group full">
+                  <label style="display: inline-flex; align-items: center; gap: 0.55rem; cursor: pointer;">
+                    <input type="checkbox" id="profRemindersEnabled" style="width: 18px; height: 18px;" />
+                    <span>Meldingen aanzetten (o.a. 15 minuten voor boeking, vertraging &amp; als Danine onderweg is)</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="reauthBox" class="reauth-box" style="display: none;">
+                <p style="font-weight: 700; margin-bottom: 0.5rem;">Bevestig je huidige wachtwoord om je e-mailadres of wachtwoord te wijzigen:</p>
+                <div class="form-group" style="max-width: 340px;">
+                  <label for="profCurrentPassword">Huidig wachtwoord *</label>
+                  <input type="password" id="profCurrentPassword" placeholder="Vul je huidige wachtwoord in" />
+                </div>
+              </div>
+
+              <div style="margin-top: 1.25rem; display: flex; gap: 0.75rem; flex-wrap: wrap;">
+                <button type="submit" class="btn btn-sm" id="saveProfileBtn">Instellingen opslaan</button>
+                <button type="button" class="btn btn-outline btn-sm" id="enableBrowserNotifsBtn">Browsermeldingen toestaan</button>
+              </div>
+              <div id="profileStatusMsg" class="confirmation" style="margin-top: 0.9rem;"></div>
+              <div id="profileErrorMsg" class="error-msg" style="margin-top: 0.9rem;"></div>
+            </form>
+          </div>
+
+          <div class="booking-card">
+            <div class="item-header">
+              <h3>Meldingen</h3>
+              <button type="button" class="btn btn-outline btn-sm" id="markNotifsReadBtn">Markeer als gelezen</button>
+            </div>
+            <div id="customerNotificationsList">
+              <p style="color: var(--ink-muted);">Geen meldingen.</p>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <div class="item-header">
+              <h3>Mijn boekingen</h3>
+              <a href="#boeken" class="btn btn-sm" onclick="openPage('boeken'); return false;">Nieuwe boeking</a>
+            </div>
+            <div id="customerBookingsList">
+              <p style="color: var(--ink-muted);">Boekingen laden...</p>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <h3>Tickets &amp; contact met het staffteam</h3>
+            <p style="color: var(--ink-muted); font-size: 0.9rem; margin-top: 0.25rem;">
+              Gesloten tickets worden automatisch na 30 seconden verwijderd.
+            </p>
+            <form id="createTicketForm" style="margin-top: 0.75rem; margin-bottom: 1.5rem;">
+              <div class="form-grid">
+                <div class="form-group full">
+                  <label for="ticketSubject">Onderwerp *</label>
+                  <input type="text" id="ticketSubject" required placeholder="Bijv. Vraag over reistijd of boeking" />
+                </div>
+                <div class="form-group full">
+                  <label for="ticketMessage">Bericht aan het staffteam *</label>
+                  <textarea id="ticketMessage" rows="2" required placeholder="Schrijf je vraag of bericht..."></textarea>
+                </div>
+              </div>
+              <div style="margin-top: 0.9rem;">
+                <button type="submit" class="btn btn-sm" id="createTicketBtn">Ticket aanmaken</button>
+              </div>
+              <div id="ticketStatusMsg" class="confirmation" style="margin-top: 0.75rem;"></div>
+              <div id="ticketErrorMsg" class="error-msg" style="margin-top: 0.75rem;"></div>
+            </form>
+
+            <div id="customerTicketsList">
+              <p style="color: var(--ink-muted);">Nog geen tickets.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGINA 6: STAFF DASHBOARD -->
+    <section id="page-staff" class="page">
+      <div class="sub-hero">
+        <div class="page-container" style="padding-bottom: 0.5rem;">
+          <div class="section-header">
+            <h1>Staff dashboard</h1>
+            <p>Beheer boekingen, meld vertraging of onderweg zijn en beantwoord of sluit tickets.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-container">
+        <div class="booking-card" id="staffLoginPanel">
+          <h2>Inloggen voor staff</h2>
+          <form id="staffLoginForm">
+            <div class="form-grid">
+              <div class="form-group">
+                <label for="staffEmail">E-mailadres *</label>
+                <input type="email" id="staffEmail" required placeholder="sam.nijens+nd@gmail.com" />
+              </div>
+              <div class="form-group">
+                <label for="staffPassword">Wachtwoord *</label>
+                <input type="password" id="staffPassword" required placeholder="Wachtwoord" />
+              </div>
+            </div>
+            <div style="margin-top: 1.25rem;">
+              <button type="submit" id="staffLoginBtn" class="btn">Inloggen</button>
+            </div>
+            <div id="staffErrorBox" class="error-msg" role="alert"></div>
+          </form>
+        </div>
+
+        <div id="staffDashboardPanel" style="display: none;">
+          <div class="booking-card">
+            <div class="staff-toolbar">
+              <div class="staff-profile-box">
+                <img id="staffAvatar" class="staff-avatar" src="./Profielfoto_Danine.png" alt="Profielfoto Danine" onerror="this.style.display='none';" />
+                <div>
+                  <h2>Actieve &amp; geannuleerde boekingen</h2>
+                  <p id="staffUserLabel" style="color: var(--ink-muted); font-size: 0.92rem;"></p>
+                </div>
+              </div>
+              <button type="button" id="staffLogoutBtn" class="btn btn-secondary btn-sm">Uitloggen</button>
+            </div>
+
+            <div id="bookingsList">
+              <p style="color: var(--ink-muted);">Verzoeken laden...</p>
+            </div>
+          </div>
+
+          <div class="booking-card">
+            <h3>Klanttickets</h3>
+            <p style="color: var(--ink-muted); font-size: 0.9rem; margin-top: 0.25rem; margin-bottom: 0.75rem;">
+              Na het sluiten van een ticket kan er niet meer getypt worden en wordt het ticket na 30 seconden verwijderd.
+            </p>
+            <div id="staffTicketsList">
+              <p style="color: var(--ink-muted);">Tickets laden...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-nav">
+      <a href="#home" onclick="openPage('home'); return false;">Home</a>
+      <a href="#over" onclick="openPage('over'); return false;">Over</a>
+      <a href="#beschikbaarheid" onclick="openPage('beschikbaarheid'); return false;">Beschikbaarheid</a>
+      <a href="#account" onclick="openPage('account'); return false;">Mijn Account</a>
+      <a href="#staff" onclick="openPage('staff'); return false;">Staff</a>
+      <a href="#boeken" onclick="openPage('boeken'); return false;">Boeken</a>
+    </div>
+    <p><strong>Nanny Danine</strong> — Jouw oppas aan huis • 50% voor mij, 50% voor kankeronderzoek • Vanaf € 1,-</p>
+  </footer>
+
+  <script>
+    var PAGES = ['home', 'over', 'beschikbaarheid', 'boeken', 'account', 'staff'];
+    var DAY_NAMES = ['Zondag', 'Maandag', 'Dinsdag', 'Woensdag', 'Donderdag', 'Vrijdag', 'Zaterdag'];
+    var MONTH_NAMES = ['Januari', 'Februari', 'Maart', 'April', 'Mei', 'Juni', 'Juli', 'Augustus', 'September', 'Oktober', 'November', 'December'];
+
+    var DAY_HOURS = {
+      1: { start: '15:30', end: '20:00' },
+      2: { start: '15:30', end: '20:00' },
+      3: { start: '14:30', end: '20:00' },
+      4: { start: '13:00', end: '20:00' },
+      5: { start: '14:30', end: '20:20' },
+      6: { start: '09:00', end: '19:00' },
+      0: { start: '09:00', end: '19:00' }
+    };
+
+    var calendarSelectedDate = null;
+    var calViewDate = new Date();
+    var allActiveBookings = [];
+
+    function formatLocalIsoDate(dateObj) {
+      var y = dateObj.getFullYear();
+      var m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      var d = String(dateObj.getDate()).padStart(2, '0');
+      return y + '-' + m + '-' + d;
+    }
+
+    function parseLocalIsoDate(isoStr) {
+      var parts = String(isoStr || '').split('-');
+      if (parts.length !== 3) return null;
+      return new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+    }
+
+    function parseTimeToMinutes(hhmm) {
+      if (!hhmm) return null;
+      var parts = String(hhmm).split(':');
+      if (parts.length < 2) return null;
+      return parseInt(parts[0], 10) * 60 + parseInt(parts[1], 10);
+    }
+
+    function formatMinutesToTime(mins) {
+      var h = Math.floor(mins / 60);
+      var m = mins % 60;
+      return (h < 10 ? '0' : '') + h + ':' + (m < 10 ? '0' : '') + m;
+    }
+
+    function generateTimeOptions(startStr, endStr) {
+      var startMins = parseTimeToMinutes(startStr);
+      var endMins = parseTimeToMinutes(endStr);
+      var options = [];
+      for (var m = startMins; m <= endMins; m += 15) {
+        options.push(formatMinutesToTime(m));
+      }
+      return options;
+    }
+
+    function isSelectedDateToday() {
+      if (!calendarSelectedDate) return false;
+      var now = new Date();
+      return formatLocalIsoDate(calendarSelectedDate) === formatLocalIsoDate(now);
+    }
+
+    function getCurrentMinutesOfDay() {
+      var now = new Date();
+      return now.getHours() * 60 + now.getMinutes();
+    }
+
+    function getBookingsForDate(isoDate) {
+      return allActiveBookings.filter(function (b) {
+        return b && b.isoDate === isoDate && b.status !== 'cancelled';
+      });
+    }
+
+    function updateBusyBannerForDate(isoDate) {
+      var banner = document.getElementById('dayBusySlotsBanner');
+      if (!banner) return;
+      if (!isoDate) {
+        banner.textContent = 'Kies een datum om bezette tijden te bekijken.';
+        return;
+      }
+      var dayBookings = getBookingsForDate(isoDate);
+      if (dayBookings.length === 0) {
+        banner.innerHTML = 'Vrije dag! Er zijn nog geen geboekte tijden op <strong>' + escapeHtml(isoDate) + '</strong>.';
+      } else {
+        var ranges = dayBookings.map(function (b) {
+          return escapeHtml(b.startTime) + ' - ' + escapeHtml(b.endTime);
+        }).join(', ');
+        banner.innerHTML = 'Bezet op <strong>' + escapeHtml(isoDate) + '</strong>: <strong>' + ranges + '</strong> (deze tijden zijn geblokkeerd voor andere boekingen).';
+      }
+    }
+
+    function renderCalendar() {
+      var grid = document.getElementById('calendarDaysGrid');
+      var title = document.getElementById('calMonthTitle');
+      if (!grid || !title) return;
+
+      var year = calViewDate.getFullYear();
+      var month = calViewDate.getMonth();
+      title.textContent = MONTH_NAMES[month] + ' ' + year;
+      grid.innerHTML = '';
+
+      var firstDayIndex = new Date(year, month, 1).getDay();
+      var offset = (firstDayIndex + 6) % 7;
+      var daysInMonth = new Date(year, month + 1, 0).getDate();
+
+      var now = new Date();
+      var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      var selectedIso = calendarSelectedDate ? formatLocalIsoDate(calendarSelectedDate) : '';
+
+      for (var i = 0; i < offset; i++) {
+        var emptyCell = document.createElement('div');
+        emptyCell.className = 'cal-day-cell empty';
+        grid.appendChild(emptyCell);
+      }
+
+      for (var d = 1; d <= daysInMonth; d++) {
+        var cellDate = new Date(year, month, d);
+        var dateStr = formatLocalIsoDate(cellDate);
+        var dayBookings = getBookingsForDate(dateStr);
+
+        var cell = document.createElement('div');
+        cell.className = 'cal-day-cell';
+        cell.textContent = d;
+
+        if (cellDate.getTime() === today.getTime()) {
+          cell.classList.add('is-today');
+        }
+
+        if (cellDate < today) {
+          cell.classList.add('is-disabled');
+        } else {
+          if (dayBookings.length > 0) {
+            var dot = document.createElement('span');
+            dot.className = 'cal-busy-dot';
+            dot.textContent = dayBookings.length + '× bezet';
+            cell.appendChild(dot);
+          }
+          cell.setAttribute('data-date', dateStr);
+          cell.addEventListener('click', function () {
+            var parsed = parseLocalIsoDate(this.getAttribute('data-date'));
+            if (parsed) selectCalendarDate(parsed);
+          });
+        }
+
+        if (selectedIso && selectedIso === dateStr) {
+          cell.classList.add('is-selected');
+        }
+
+        grid.appendChild(cell);
+      }
+
+      if (selectedIso) {
+        updateBusyBannerForDate(selectedIso);
+      }
+    }
+
+    function selectCalendarDate(dateObj) {
+      calendarSelectedDate = new Date(dateObj.getFullYear(), dateObj.getMonth(), dateObj.getDate());
+      var iso = formatLocalIsoDate(calendarSelectedDate);
+      var dayIdx = calendarSelectedDate.getDay();
+      var formattedDate = DAY_NAMES[dayIdx] + ' ' + calendarSelectedDate.getDate() + ' ' + MONTH_NAMES[calendarSelectedDate.getMonth()] + ' ' + MONTH_NAMES[calendarSelectedDate.getMonth()] + ' ' + calendarSelectedDate.getFullYear();
+
+      document.getElementById('bookingDateText').value = formattedDate;
+      document.getElementById('selectedIsoDate').value = iso;
+
+      updateAvailableTimesForDay(dayIdx);
+      updateBusyBannerForDate(iso);
+      renderCalendar();
+    }
+
+    function updateAvailableTimesForDay(dayIdx) {
+      var startSelect = document.getElementById('startTime');
+      var endSelect = document.getElementById('endTime');
+      startSelect.innerHTML = '<option value="">Kies begintijd</option>';
+      endSelect.innerHTML = '<option value="">Kies eindtijd</option>';
+
+      var hoursInfo = DAY_HOURS[dayIdx];
+      if (!hoursInfo) return;
+
+      var isToday = isSelectedDateToday();
+      var nowMins = getCurrentMinutesOfDay();
+      var times = generateTimeOptions(hoursInfo.start, hoursInfo.end);
+
+      times.forEach(function (t) {
+        var slotMins = parseTimeToMinutes(t);
+        var isPast = isToday && slotMins !== null && slotMins <= nowMins;
+
+        var opt1 = document.createElement('option');
+        opt1.value = t;
+        opt1.textContent = isPast ? t + ' (al geweest)' : t;
+        if (isPast) opt1.disabled = true;
+        startSelect.appendChild(opt1);
+
+        var opt2 = document.createElement('option');
+        opt2.value = t;
+        opt2.textContent = isPast ? t + ' (al geweest)' : t;
+        if (isPast) opt2.disabled = true;
+        endSelect.appendChild(opt2);
+      });
+
+      calculateDuration();
+    }
+
+    function calculateDuration() {
+      var startVal = document.getElementById('startTime').value;
+      var endVal = document.getElementById('endTime').value;
+      var durationText = document.getElementById('durationText');
+
+      if (!startVal || !endVal) {
+        durationText.textContent = 'Kies een begin- en eindtijd';
+        return;
+      }
+
+      var startMins = parseTimeToMinutes(startVal);
+      var endMins = parseTimeToMinutes(endVal);
+
+      if (endMins <= startMins) {
+        durationText.textContent = 'Eindtijd moet ná de begintijd liggen!';
+        return;
+      }
+
+      var diff = endMins - startMins;
+      var hours = Math.floor(diff / 60);
+      var mins = diff % 60;
+      var text = '';
+      if (hours > 0) text += hours + (hours === 1 ? ' uur' : ' uur');
+      if (mins > 0) text += (hours > 0 ? ' en ' : '') + mins + ' minuten';
+      durationText.textContent = text;
+    }
+
+    window.setActiveBookingsForCalendar = function (list) {
+      allActiveBookings = Array.isArray(list) ? list : [];
+      renderCalendar();
+    };
+
+    function openPage(pageName) {
+      var target = PAGES.indexOf(pageName) !== -1 ? pageName : 'home';
+      for (var i = 0; i < PAGES.length; i++) {
+        var name = PAGES[i];
+        var section = document.getElementById('page-' + name);
+        var navLink = document.getElementById('nav-' + name);
+        if (section) section.classList.toggle('is-visible', name === target);
+        if (navLink && navLink.classList.contains('page-link')) {
+          navLink.classList.toggle('active', name === target);
+        }
+      }
+      if (window.location.hash !== '#' + target) {
+        window.location.hash = '#' + target;
+      }
+      window.scrollTo(0, 0);
+      if (typeof window.syncAuthUI === 'function') {
+        window.syncAuthUI();
+      }
+    }
+
+    window.addEventListener('hashchange', function () {
+      openPage(window.location.hash.replace('#', ''));
+    });
+
+    (function init() {
+      openPage(window.location.hash.replace('#', '') || 'home');
+      renderCalendar();
+
+      document.getElementById('prevMonthBtn').addEventListener('click', function () {
+        calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() - 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('nextMonthBtn').addEventListener('click', function () {
+        calViewDate = new Date(calViewDate.getFullYear(), calViewDate.getMonth() + 1, 1);
+        renderCalendar();
+      });
+      document.getElementById('startTime').addEventListener('change', calculateDuration);
+      document.getElementById('endTime').addEventListener('change', calculateDuration);
+      document.getElementById('dismissAlertBtn').addEventListener('click', function () {
+        document.getElementById('liveAlertBanner').style.display = 'none';
+      });
+    })();
+
+    ['phone', 'custRegPhone', 'profPhone'].forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        el.addEventListener('input', function () {
+          this.value = this.value.replace(/[^0-9]/g, '');
+        });
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+  </script>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
+    import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import { getDatabase, ref, push, set, update, remove, onValue, serverTimestamp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
+    import {
+      getAuth,
+      createUserWithEmailAndPassword,
+      signInWithEmailAndPassword,
+      EmailAuthProvider,
+      reauthenticateWithCredential,
+      updateEmail,
+      updatePassword,
+      signOut,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyBYsZOlgGFVCDSstIiHUl3eH4USafOnTH0",
+      authDomain: "nanny-danine.firebaseapp.com",
+      databaseURL: "https://nanny-danine-default-rtdb.europe-west1.firebasedatabase.app",
+      projectId: "nanny-danine",
+      storageBucket: "nanny-danine.firebasestorage.app",
+      messagingSenderId: "1010269342833",
+      appId: "1:1010269342833:web:553501242e8b41973c9fd0",
+      measurementId: "G-E1RY49JJKW"
+    };
+
+    const STAFF_EMAILS = [
+      "daninekoala@gmail.com",
+      "sam.nijens+nd@gmail.com"
+    ];
+
+    const TICKET_DELETE_DELAY_MS = 30000;
+
+    const app = initializeApp(firebaseConfig);
+    getAnalytics(app);
+    const db = getDatabase(app);
+    const auth = getAuth(app);
+
+    let currentUser = null;
+    let staffSessionActive = false;
+    let allBookings = [];
+    let allTickets = [];
+    let userNotifications = [];
+    let userProfile = { name: '', phone: '', email: '', remindersEnabled: true };
+    let sentReminderKeys = new Set();
+    let ticketDeletionTimers = new Map();
+    let activeRoutePanelBookingId = null;
+
+    const bookingsRef = ref(db, 'bookings');
+    const ticketsRef = ref(db, 'tickets');
+
+    function isStaffAccount(user) {
+      if (!user || !user.email) return false;
+      const lower = user.email.toLowerCase();
+      return STAFF_EMAILS.includes(lower) || lower.includes('staff');
+    }
+
+    function getStaffDisplayName() {
+      if (userProfile && userProfile.name && userProfile.name.trim()) {
+        return userProfile.name.trim() + ' - Staff';
+      }
+      if (currentUser && currentUser.email) {
+        const prefix = currentUser.email.split('@')[0].replace(/[.+_-]+/g, ' ');
+        const formatted = prefix.charAt(0).toUpperCase() + prefix.slice(1);
+        return formatted + ' - Staff';
+      }
+      return 'Danine - Staff';
+    }
+
+    async function deleteClosedTicket(ticketId) {
+      if (!ticketId) return;
+      if (ticketDeletionTimers.has(ticketId)) {
+        clearTimeout(ticketDeletionTimers.get(ticketId));
+        ticketDeletionTimers.delete(ticketId);
+      }
+      try {
+        await remove(ref(db, 'tickets/' + ticketId));
+      } catch (_) {}
+    }
+
+    function syncClosedTicketTimers() {
+      const activeClosedIds = new Set();
+      const now = Date.now();
+
+      allTickets.forEach((t) => {
+        if (t.status === 'gesloten') {
+          activeClosedIds.add(t.id);
+          const closedAt = Number(t.closedAt || now);
+          const elapsed = now - closedAt;
+          const remaining = TICKET_DELETE_DELAY_MS - elapsed;
+
+          if (remaining <= 0) {
+            deleteClosedTicket(t.id);
+          } else if (!ticketDeletionTimers.has(t.id)) {
+            const timerId = setTimeout(() => {
+              ticketDeletionTimers.delete(t.id);
+              deleteClosedTicket(t.id);
+            }, remaining);
+            ticketDeletionTimers.set(t.id, timerId);
+          }
+        }
+      });
+
+      ticketDeletionTimers.forEach((timerId, id) => {
+        if (!activeClosedIds.has(id)) {
+          clearTimeout(timerId);
+          ticketDeletionTimers.delete(id);
+        }
+      });
+    }
+
+    onValue(bookingsRef, (snapshot) => {
+      const val = snapshot.val();
+      allBookings = val ? Object.entries(val).map(([id, item]) => ({ id, ...item })) : [];
+      window.setActiveBookingsForCalendar(allBookings);
+      if (currentUser) {
+        renderCustomerBookings();
+        renderStaffBookings();
+      }
+      checkFifteenMinuteReminders();
+    }, () => {});
+
+    onValue(ticketsRef, (snapshot) => {
+      const val = snapshot.val();
+      allTickets = val ? Object.entries(val).map(([id, item]) => ({ id, ...item })) : [];
+      syncClosedTicketTimers();
+      if (currentUser) {
+        renderCustomerTickets();
+        renderStaffTickets();
+      }
+    }, () => {});
+
+    function showBannerAlert(text) {
+      const banner = document.getElementById('liveAlertBanner');
+      const txt = document.getElementById('liveAlertText');
+      if (banner && txt) {
+        txt.textContent = text;
+        banner.style.display = 'block';
+      }
+      if ('Notification' in window && Notification.permission === 'granted' && userProfile.remindersEnabled) {
+        try {
+          new Notification('Nanny Danine', { body: text });
+        } catch (_) {}
+      }
+    }
+
+    async function pushUserNotification(targetUid, message) {
+      if (!targetUid) return;
+      try {
+        await push(ref(db, 'notifications/' + targetUid), {
+          message,
+          read: false,
+          createdAt: serverTimestamp()
+        });
+      } catch (_) {}
+    }
+
+    function checkFifteenMinuteReminders() {
+      if (!currentUser || !userProfile.remindersEnabled) return;
+      const now = new Date();
+      const todayIso = window.formatLocalIsoDate(now);
+      const nowMinutes = now.getHours() * 60 + now.getMinutes();
+
+      allBookings.forEach(async (b) => {
+        if (b.userId !== currentUser.uid) return;
+        if (b.status === 'cancelled') return;
+        if (b.isoDate !== todayIso) return;
+        const startMins = window.parseTimeToMinutes(b.startTime);
+        if (startMins === null) return;
+        const diff = startMins - nowMinutes;
+        const reminderKey = b.id + '_' + todayIso;
+        if (diff > 0 && diff <= 15 && !sentReminderKeys.has(reminderKey)) {
+          sentReminderKeys.add(reminderKey);
+          const msg = 'Herinnering: je boeking op ' + b.dateText + ' om ' + b.startTime + ' begint over ' + diff + ' minuten.';
+          showBannerAlert(msg);
+          await pushUserNotification(currentUser.uid, msg);
+        }
+      });
+    }
+
+    setInterval(checkFifteenMinuteReminders, 60000);
+
+    function syncAuthUI() {
+      const bookingAuthGate = document.getElementById('bookingAuthGate');
+      const bookingFormPanel = document.getElementById('bookingFormPanel');
+      const customerAuthBox = document.getElementById('customerAuthBox');
+      const customerPortalBox = document.getElementById('customerPortalBox');
+      const staffLoginPanel = document.getElementById('staffLoginPanel');
+      const staffDashboardPanel = document.getElementById('staffDashboardPanel');
+
+      if (currentUser) {
+        bookingAuthGate.style.display = 'none';
+        bookingFormPanel.style.display = 'block';
+        customerAuthBox.style.display = 'none';
+        customerPortalBox.style.display = 'block';
+
+        const canViewStaff = isStaffAccount(currentUser) && (staffSessionActive || window.location.hash === '#staff');
+        if (canViewStaff) {
+          staffLoginPanel.style.display = 'none';
+          staffDashboardPanel.style.display = 'block';
+          document.getElementById('staffUserLabel').textContent = 'Ingelogd als ' + getStaffDisplayName() + ' (' + (currentUser.email || '') + ')';
+          renderStaffBookings();
+          renderStaffTickets();
+        } else {
+          staffLoginPanel.style.display = 'block';
+          staffDashboardPanel.style.display = 'none';
+        }
+      } else {
+        bookingAuthGate.style.display = 'block';
+        bookingFormPanel.style.display = 'none';
+        customerAuthBox.style.display = 'block';
+        customerPortalBox.style.display = 'none';
+        staffLoginPanel.style.display = 'block';
+        staffDashboardPanel.style.display = 'none';
+      }
+    }
+
+    window.syncAuthUI = syncAuthUI;
+
+    const tabLoginBtn = document.getElementById('tabLoginBtn');
+    const tabRegisterBtn = document.getElementById('tabRegisterBtn');
+    const customerLoginForm = document.getElementById('customerLoginForm');
+    const customerRegisterForm = document.getElementById('customerRegisterForm');
+    const customerAuthError = document.getElementById('customerAuthError');
+
+    tabLoginBtn.addEventListener('click', () => {
+      tabLoginBtn.classList.add('is-active');
+      tabRegisterBtn.classList.remove('is-active');
+      customerLoginForm.style.display = 'block';
+      customerRegisterForm.style.display = 'none';
+      customerAuthError.style.display = 'none';
+    });
+
+    tabRegisterBtn.addEventListener('click', () => {
+      tabRegisterBtn.classList.add('is-active');
+      tabLoginBtn.classList.remove('is-active');
+      customerRegisterForm.style.display = 'block';
+      customerLoginForm.style.display = 'none';
+      customerAuthError.style.display = 'none';
+    });
+
+    customerLoginForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      customerAuthError.style.display = 'none';
+      staffSessionActive = false;
+      try {
+        await signInWithEmailAndPassword(
+          auth,
+          document.getElementById('custLoginEmail').value.trim(),
+          document.getElementById('custLoginPassword').value
+        );
+        customerLoginForm.reset();
+      } catch (err) {
+        customerAuthError.style.display = 'block';
+        customerAuthError.textContent = 'Inloggen mislukt: ' + (err.message || 'onbekende fout');
+      }
+    });
+
+    customerRegisterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      customerAuthError.style.display = 'none';
+      staffSessionActive = false;
+      const name = document.getElementById('custRegName').value.trim();
+      const phone = document.getElementById('custRegPhone').value.replace(/[^0-9]/g, '');
+      const email = document.getElementById('custRegEmail').value.trim();
+      const password = document.getElementById('custRegPassword').value;
+
+      try {
+        const cred = await createUserWithEmailAndPassword(auth, email, password);
+        await set(ref(db, 'users/' + cred.user.uid), {
+          name,
+          phone,
+          email,
+          remindersEnabled: true,
+          createdAt: serverTimestamp()
+        });
+        customerRegisterForm.reset();
+      } catch (err) {
+        customerAuthError.style.display = 'block';
+        customerAuthError.textContent = 'Account aanmaken mislukt: ' + (err.message || 'onbekende fout');
+      }
+    });
+
+    document.getElementById('customerLogoutBtn').addEventListener('click', async () => {
+      staffSessionActive = false;
+      await signOut(auth);
+    });
+
+    async function applySensitiveAuthUpdates(newEmail, newPassword, currentPasswordInput) {
+      const emailChanged = newEmail && newEmail !== currentUser.email;
+      const passwordChanged = Boolean(newPassword);
+      if (!emailChanged && !passwordChanged) return;
+
+      const runUpdates = async () => {
+        if (emailChanged) {
+          await updateEmail(currentUser, newEmail);
+        }
+        if (passwordChanged) {
+          await updatePassword(currentUser, newPassword);
+        }
+      };
+
+      try {
+        await runUpdates();
+      } catch (err) {
+        if (err && err.code === 'auth/requires-recent-login') {
+          const reauthBox = document.getElementById('reauthBox');
+          reauthBox.style.display = 'block';
+          const currPass = currentPasswordInput ? currentPasswordInput.value : '';
+          if (!currPass) {
+            throw new Error('Vul hierboven je huidige wachtwoord in om e-mail of wachtwoord te wijzigen.');
+          }
+          const credential = EmailAuthProvider.credential(currentUser.email, currPass);
+          await reauthenticateWithCredential(currentUser, credential);
+          await runUpdates();
+          reauthBox.style.display = 'none';
+          if (currentPasswordInput) currentPasswordInput.value = '';
+        } else {
+          throw err;
+        }
+      }
+    }
+
+    document.getElementById('profileSettingsForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) return;
+      const statusBox = document.getElementById('profileStatusMsg');
+      const errBox = document.getElementById('profileErrorMsg');
+      const currentPassInput = document.getElementById('profCurrentPassword');
+      statusBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      const name = document.getElementById('profName').value.trim();
+      const phone = document.getElementById('profPhone').value.replace(/[^0-9]/g, '');
+      const newEmail = document.getElementById('profEmail').value.trim();
+      const newPassword = document.getElementById('profNewPassword').value;
+      const remindersEnabled = document.getElementById('profRemindersEnabled').checked;
+
+      try {
+        await applySensitiveAuthUpdates(newEmail, newPassword, currentPassInput);
+        await update(ref(db, 'users/' + currentUser.uid), {
+          name,
+          phone,
+          email: newEmail || currentUser.email,
+          remindersEnabled
+        });
+        userProfile = { name, phone, email: newEmail || currentUser.email, remindersEnabled };
+        document.getElementById('profNewPassword').value = '';
+        document.getElementById('reauthBox').style.display = 'none';
+        document.getElementById('custWelcomeTitle').textContent = 'Welkom, ' + (userProfile.name || userProfile.email);
+        document.getElementById('custCurrentEmailLabel').textContent = 'Ingelogd als ' + (newEmail || currentUser.email);
+        statusBox.style.display = 'block';
+        statusBox.textContent = 'Je accountgegevens, wachtwoord en meldingsinstellingen zijn opgeslagen.';
+        checkFifteenMinuteReminders();
+      } catch (err) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Kon instellingen niet opslaan: ' + (err.message || 'onbekende fout');
+      }
+    });
+
+    document.getElementById('enableBrowserNotifsBtn').addEventListener('click', async () => {
+      if (!('Notification' in window)) {
+        alert('Deze browser ondersteunt geen meldingen.');
+        return;
+      }
+      const perm = await Notification.requestPermission();
+      alert(perm === 'granted' ? 'Browsermeldingen ingeschakeld!' : 'Meldingen niet toegestaan.');
+    });
+
+    const bookingForm = document.getElementById('bookingForm');
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      if (!currentUser) {
+        alert('Log eerst in of maak een account aan om te boeken.');
+        openPage('account');
+        return;
+      }
+
+      const confBox = document.getElementById('confirmationBox');
+      const errBox = document.getElementById('bookingErrorBox');
+      confBox.style.display = 'none';
+      errBox.style.display = 'none';
+
+      const isoDate = document.getElementById('selectedIsoDate').value;
+      const dateText = document.getElementById('bookingDateText').value;
+      const startTime = document.getElementById('startTime').value;
+      const endTime = document.getElementById('endTime').value;
+      const durationText = document.getElementById('durationText').textContent;
+      const parentName = document.getElementById('parentName').value.trim();
+      const phone = document.getElementById('phone').value.replace(/[^0-9]/g, '');
+      const city = document.getElementById('city').value.trim();
+      const address = document.getElementById('address').value.trim();
+      const kids = document.getElementById('kids').value.trim();
+      const language = document.getElementById('language').value;
+      const notes = document.getElementById('notes').value.trim();
+
+      if (!isoDate) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Kies eerst een datum in de kalender.';
+        return;
+      }
+
+      const reqStart = window.parseTimeToMinutes(startTime);
+      const reqEnd = window.parseTimeToMinutes(endTime);
+      if (reqStart === null || reqEnd === null || reqEnd <= reqStart) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Kies een geldige begin- en eindtijd.';
+        return;
+      }
+
+      const todayIso = window.formatLocalIsoDate(new Date());
+      if (isoDate === todayIso && reqStart <= window.getCurrentMinutesOfDay()) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'De gekozen begintijd is al geweest. Kies een toekomstig tijdstip.';
+        return;
+      }
+
+      const overlap = allBookings.find((b) => {
+        if (b.isoDate !== isoDate || b.status === 'cancelled') return false;
+        const bStart = window.parseTimeToMinutes(b.startTime);
+        const bEnd = window.parseTimeToMinutes(b.endTime);
+        if (bStart === null || bEnd === null) return false;
+        return reqStart < bEnd && reqEnd > bStart;
+      });
+
+      if (overlap) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Deze tijd (' + startTime + ' - ' + endTime + ') overlapt met een bestaande boeking (' + overlap.startTime + ' - ' + overlap.endTime + ') en is geblokkeerd.';
+        return;
+      }
+
+      const submitBtn = document.getElementById('submitBtn');
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Versturen...';
+
+      try {
+        await push(bookingsRef, {
+          userId: currentUser.uid,
+          contactInfo: currentUser.email,
+          parentName,
+          phone,
+          city,
+          address,
+          dateText,
+          isoDate,
+          startTime,
+          endTime,
+          duration: durationText,
+          kids,
+          language,
+          notes,
+          status: 'confirmed',
+          onTheWay: false,
+          delayed: false,
+          delayMinutes: 0,
+          createdAt: serverTimestamp()
+        });
+
+        confBox.style.display = 'block';
+        confBox.innerHTML = 'Boeking opgeslagen voor <strong>' + escapeHtml(dateText) + '</strong> (' + escapeHtml(startTime) + ' - ' + escapeHtml(endTime) + '). Deze tijd is nu geblokkeerd voor anderen.';
+        bookingForm.reset();
+        document.getElementById('durationText').textContent = 'Kies een begin- en eindtijd';
+      } catch (err) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Opslaan mislukt: ' + (err.message || 'controleer database-regels');
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Verstuur aanvraag';
+      }
+    });
+
+    function buildBookingStatusChip(b) {
+      if (b.status === 'cancelled') {
+        return '<span class="status-chip cancelled">Geannuleerd</span>';
+      }
+      const chips = [];
+      if (b.delayed) {
+        const mins = Number(b.delayMinutes) > 0 ? ' (' + Number(b.delayMinutes) + ' min)' : '';
+        chips.push('<span class="status-chip delayed">Vertraging' + mins + '</span>');
+      }
+      if (b.onTheWay) {
+        chips.push('<span class="status-chip on-way">Danine is onderweg</span>');
+      }
+      if (chips.length === 0) {
+        chips.push('<span class="status-chip">Bevestigd</span>');
+      }
+      return chips.join(' ');
+    }
+
+    function renderCustomerBookings() {
+      const container = document.getElementById('customerBookingsList');
+      if (!container || !currentUser) return;
+      const mine = allBookings.filter((b) => b.userId === currentUser.uid);
+      if (mine.length === 0) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Je hebt nog geen boekingen.</p>';
+        return;
+      }
+
+      container.innerHTML = mine.map((b) => {
+        const isCancelled = b.status === 'cancelled';
+        const chipHtml = buildBookingStatusChip(b);
+        const cancelBtn = !isCancelled
+          ? '<button type="button" class="btn btn-danger cancel-my-booking-btn" data-id="' + escapeHtml(b.id) + '">Annuleer boeking</button>'
+          : '';
+
+        return (
+          '<div class="item-box">' +
+            '<div class="item-header">' +
+              '<div><strong>' + escapeHtml(b.dateText || b.isoDate) + '</strong> • ' + escapeHtml(b.startTime) + ' - ' + escapeHtml(b.endTime) + ' ' + chipHtml + '</div>' +
+              cancelBtn +
+            '</div>' +
+            '<div class="booking-meta">' +
+              '<div><strong>Plaats:</strong> ' + escapeHtml(b.city) + '</div>' +
+              '<div><strong>Duur:</strong> ' + escapeHtml(b.duration || '') + '</div>' +
+              '<div><strong>Kinderen:</strong> ' + escapeHtml(b.kids) + '</div>' +
+            '</div>' +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('.cancel-my-booking-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const id = this.getAttribute('data-id');
+          this.disabled = true;
+          this.textContent = 'Annuleren...';
+          await update(ref(db, 'bookings/' + id), { status: 'cancelled' });
+        });
+      });
+    }
+
+    function renderNotifications() {
+      const listEl = document.getElementById('customerNotificationsList');
+      const badge = document.getElementById('headerNotifBadge');
+      const unreadCount = userNotifications.filter((n) => !n.read).length;
+
+      if (badge) {
+        badge.textContent = String(unreadCount);
+        badge.classList.toggle('has-unread', unreadCount > 0);
+      }
+
+      if (!listEl) return;
+      if (userNotifications.length === 0) {
+        listEl.innerHTML = '<p style="color: var(--ink-muted);">Nog geen meldingen.</p>';
+        return;
+      }
+
+      listEl.innerHTML = userNotifications.slice().reverse().map((n) => (
+        '<div class="item-box" style="' + (!n.read ? 'border-color: var(--accent-hot); background:#fff8fa;' : '') + '">' +
+          '<div style="font-weight:600;">' + escapeHtml(n.message) + '</div>' +
+          '<div style="font-size:0.8rem; color:var(--ink-muted); margin-top:0.2rem;">' + (!n.read ? 'Nieuw' : 'Gelezen') + '</div>' +
+        '</div>'
+      )).join('');
+    }
+
+    document.getElementById('markNotifsReadBtn').addEventListener('click', async () => {
+      if (!currentUser) return;
+      for (const n of userNotifications) {
+        if (!n.read) {
+          await update(ref(db, 'notifications/' + currentUser.uid + '/' + n.id), { read: true });
+        }
+      }
+    });
+
+    document.getElementById('createTicketForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('ticketStatusMsg');
+      const errEl = document.getElementById('ticketErrorMsg');
+      statusEl.style.display = 'none';
+      errEl.style.display = 'none';
+
+      if (!currentUser) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Je moet ingelogd zijn om een ticket aan te maken.';
+        return;
+      }
+
+      const subject = document.getElementById('ticketSubject').value.trim();
+      const message = document.getElementById('ticketMessage').value.trim();
+      const btn = document.getElementById('createTicketBtn');
+      btn.disabled = true;
+      btn.textContent = 'Versturen...';
+
+      try {
+        await push(ticketsRef, {
+          userId: currentUser.uid,
+          userEmail: currentUser.email,
+          userName: userProfile.name || currentUser.email,
+          subject,
+          status: 'open',
+          createdAt: serverTimestamp(),
+          messages: [{
+            sender: 'customer',
+            senderName: userProfile.name || currentUser.email,
+            text: message,
+            timestamp: Date.now()
+          }]
+        });
+        document.getElementById('createTicketForm').reset();
+        statusEl.style.display = 'block';
+        statusEl.textContent = 'Ticket aangemaakt! Het staffteam kan nu reageren.';
+      } catch (err) {
+        errEl.style.display = 'block';
+        errEl.textContent = 'Ticket aanmaken mislukt: ' + (err.message || 'controleer Firebase Realtime Database-regels voor tickets');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Ticket aanmaken';
+      }
+    });
+
+    function renderCustomerTickets() {
+      const container = document.getElementById('customerTicketsList');
+      if (!container || !currentUser) return;
+      const mine = allTickets.filter((t) => t.userId === currentUser.uid);
+      if (mine.length === 0) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Nog geen tickets aangemaakt.</p>';
+        return;
+      }
+
+      container.innerHTML = mine.map((t) => {
+        const isClosed = t.status === 'gesloten';
+        const msgs = Array.isArray(t.messages) ? t.messages : Object.values(t.messages || {});
+        const msgsHtml = msgs.map((m) => (
+          '<div class="ticket-msg ' + (m.sender === 'staff' ? 'staff-msg' : '') + '">' +
+            '<strong>' + escapeHtml(m.senderName || m.sender) + ':</strong> ' + escapeHtml(m.text) +
+          '</div>'
+        )).join('');
+
+        const replyFormHtml = !isClosed
+          ? '<form class="customer-reply-form" data-ticket-id="' + escapeHtml(t.id) + '" style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+              '<input type="text" class="reply-input" placeholder="Reageer op dit ticket..." required style="flex:1; min-width:200px;" />' +
+              '<button type="submit" class="btn btn-sm btn-secondary">Verstuur</button>' +
+            '</form>'
+          : '<div class="closed-ticket-notice">Dit ticket is gesloten. Typen is niet meer mogelijk en het ticket wordt binnen 30 seconden verwijderd.</div>';
+
+        return (
+          '<div class="item-box">' +
+            '<div class="item-header">' +
+              '<strong>' + escapeHtml(t.subject) + '</strong>' +
+              '<span class="status-chip ' + (isClosed ? 'closed' : '') + '">' + escapeHtml(t.status || 'open') + '</span>' +
+            '</div>' +
+            '<div class="ticket-thread">' + msgsHtml + '</div>' +
+            replyFormHtml +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('.customer-reply-form').forEach((f) => {
+        f.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const ticketId = this.getAttribute('data-ticket-id');
+          const ticket = allTickets.find((x) => x.id === ticketId);
+          if (!ticket || ticket.status === 'gesloten') return;
+          const input = this.querySelector('.reply-input');
+          const text = input.value.trim();
+          if (!text) return;
+          const currentMsgs = Array.isArray(ticket.messages) ? ticket.messages : Object.values(ticket.messages || {});
+          currentMsgs.push({
+            sender: 'customer',
+            senderName: userProfile.name || currentUser.email,
+            text,
+            timestamp: Date.now()
+          });
+          await update(ref(db, 'tickets/' + ticketId), { messages: currentMsgs, status: 'open' });
+          input.value = '';
+        });
+      });
+    }
+
+    document.getElementById('staffLoginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errBox = document.getElementById('staffErrorBox');
+      errBox.style.display = 'none';
+      const btn = document.getElementById('staffLoginBtn');
+      btn.disabled = true;
+      btn.textContent = 'Inloggen...';
+
+      try {
+        const cred = await signInWithEmailAndPassword(
+          auth,
+          document.getElementById('staffEmail').value.trim(),
+          document.getElementById('staffPassword').value
+        );
+        if (!isStaffAccount(cred.user)) {
+          staffSessionActive = false;
+          errBox.style.display = 'block';
+          errBox.textContent = 'Dit account heeft geen staffrechten.';
+          return;
+        }
+        staffSessionActive = true;
+        document.getElementById('staffLoginForm').reset();
+        window.openPage('staff');
+      } catch (err) {
+        errBox.style.display = 'block';
+        errBox.textContent = 'Staff login mislukt: ' + (err.message || 'onbekende fout');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Inloggen';
+      }
+    });
+
+    document.getElementById('staffLogoutBtn').addEventListener('click', async () => {
+      staffSessionActive = false;
+      await signOut(auth);
+    });
+
+    function renderStaffBookings() {
+      const container = document.getElementById('bookingsList');
+      if (!container) return;
+      if (allBookings.length === 0) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Er zijn nog geen boekingen.</p>';
+        return;
+      }
+
+      container.innerHTML = allBookings.map((item) => {
+        const isCancelled = item.status === 'cancelled';
+        const statusChip = buildBookingStatusChip(item);
+        const defaultDelay = Number(item.delayMinutes) > 0 ? Number(item.delayMinutes) : 15;
+        const isRouteOpen = activeRoutePanelBookingId === item.id;
+        const fullDestinationAddress = (item.address || '') + ', ' + (item.city || '');
+        const mapsUrl = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(fullDestinationAddress);
+
+        let actionButtons = '';
+        if (!isCancelled) {
+          actionButtons =
+            '<div class="staff-booking-actions">' +
+              '<button type="button" class="btn btn-secondary btn-sm toggle-route-btn" data-id="' + escapeHtml(item.id) + '">' +
+                (isRouteOpen ? '❌ Sluit route' : '🗺️ Start route (Google Maps)') +
+              '</button>' +
+              '<button type="button" class="btn btn-danger staff-cancel-btn" data-id="' + escapeHtml(item.id) + '">Annuleer &amp; maak vrij</button>' +
+            '</div>';
+        }
+
+        let routePanelHtml = '';
+        if (!isCancelled && isRouteOpen) {
+          routePanelHtml =
+            '<div class="route-panel-box">' +
+              '<div class="route-panel-header">' +
+                '<div>' +
+                  '<strong>📍 Adres:</strong> ' + escapeHtml(fullDestinationAddress) +
+                '</div>' +
+                '<a href="' + mapsUrl + '" target="_blank" rel="noopener noreferrer" class="route-link-btn">🧭 Open in Google Maps</a>' +
+              '</div>' +
+              '<div style="display:flex; gap:0.75rem; flex-wrap:wrap; align-items:center; margin-top:0.35rem;">' +
+                '<button type="button" class="btn btn-sm on-way-btn" data-id="' + escapeHtml(item.id) + '" data-uid="' + escapeHtml(item.userId || '') + '" data-date="' + escapeHtml(item.dateText || item.isoDate) + '">🚀 Danine is onderweg</button>' +
+                '<div class="delay-inline-group">' +
+                  '<input type="number" min="1" max="240" class="delay-min-input" value="' + defaultDelay + '" aria-label="Minuten vertraging" />' +
+                  '<button type="button" class="btn btn-outline btn-sm delay-btn" data-id="' + escapeHtml(item.id) + '" data-uid="' + escapeHtml(item.userId || '') + '" data-date="' + escapeHtml(item.dateText || item.isoDate) + '">⏳ Meld vertraging</button>' +
+                '</div>' +
+              '</div>' +
+            '</div>';
+        }
+
+        return (
+          '<div class="item-box">' +
+            '<div class="item-header">' +
+              '<div><strong>' + escapeHtml(item.parentName) + '</strong> — ' + escapeHtml(item.dateText || item.isoDate) + ' (' + escapeHtml(item.startTime) + ' - ' + escapeHtml(item.endTime) + ') ' + statusChip + '</div>' +
+              actionButtons +
+            '</div>' +
+            '<div class="booking-meta">' +
+              '<div><strong>Telefoon:</strong> ' + escapeHtml(item.phone || '-') + '</div>' +
+              '<div><strong>E-mail:</strong> ' + escapeHtml(item.contactInfo || '-') + '</div>' +
+              '<div><strong>Plaats:</strong> ' + escapeHtml(item.city || '-') + '</div>' +
+              '<div><strong>Adres:</strong> ' + escapeHtml(item.address || '-') + '</div>' +
+              '<div><strong>Kinderen:</strong> ' + escapeHtml(item.kids || '-') + '</div>' +
+            '</div>' +
+            routePanelHtml +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('.toggle-route-btn').forEach((btn) => {
+        btn.addEventListener('click', function () {
+          const bookingId = this.getAttribute('data-id');
+          if (activeRoutePanelBookingId === bookingId) {
+            activeRoutePanelBookingId = null;
+          } else {
+            activeRoutePanelBookingId = bookingId;
+          }
+          renderStaffBookings();
+        });
+      });
+
+      container.querySelectorAll('.on-way-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const bookingId = this.getAttribute('data-id');
+          const targetUid = this.getAttribute('data-uid');
+          const dateLabel = this.getAttribute('data-date');
+          this.disabled = true;
+          this.textContent = 'Melding sturen...';
+          await update(ref(db, 'bookings/' + bookingId), { onTheWay: true });
+          if (targetUid) {
+            await pushUserNotification(targetUid, 'Danine is onderweg voor je boeking op ' + dateLabel + '!');
+          }
+          this.disabled = false;
+          this.textContent = '🚀 Danine is onderweg';
+        });
+      });
+
+      container.querySelectorAll('.delay-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const bookingId = this.getAttribute('data-id');
+          const targetUid = this.getAttribute('data-uid');
+          const dateLabel = this.getAttribute('data-date');
+          const group = this.closest('.delay-inline-group');
+          const input = group ? group.querySelector('.delay-min-input') : null;
+          const mins = Math.max(1, parseInt((input && input.value) || '15', 10) || 15);
+
+          this.disabled = true;
+          const prevLabel = this.textContent;
+          this.textContent = 'Vertraging sturen...';
+
+          await update(ref(db, 'bookings/' + bookingId), {
+            delayed: true,
+            delayMinutes: mins
+          });
+
+          if (targetUid) {
+            await pushUserNotification(
+              targetUid,
+              'Let op: Danine heeft ongeveer ' + mins + ' minuten vertraging voor je boeking op ' + dateLabel + '.'
+            );
+          }
+
+          this.disabled = false;
+          this.textContent = prevLabel;
+        });
+      });
+
+      container.querySelectorAll('.staff-cancel-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const bookingId = this.getAttribute('data-id');
+          this.disabled = true;
+          await update(ref(db, 'bookings/' + bookingId), { status: 'cancelled' });
+        });
+      });
+    }
+
+    function renderStaffTickets() {
+      const container = document.getElementById('staffTicketsList');
+      if (!container) return;
+      if (allTickets.length === 0) {
+        container.innerHTML = '<p style="color: var(--ink-muted);">Geen tickets.</p>';
+        return;
+      }
+
+      container.innerHTML = allTickets.map((t) => {
+        const isClosed = t.status === 'gesloten';
+        const msgs = Array.isArray(t.messages) ? t.messages : Object.values(t.messages || {});
+        const msgsHtml = msgs.map((m) => (
+          '<div class="ticket-msg ' + (m.sender === 'staff' ? 'staff-msg' : '') + '">' +
+            '<strong>' + escapeHtml(m.senderName || m.sender) + ':</strong> ' + escapeHtml(m.text) +
+          '</div>'
+        )).join('');
+
+        const replySectionHtml = !isClosed
+          ? '<form class="staff-reply-form" data-ticket-id="' + escapeHtml(t.id) + '" data-uid="' + escapeHtml(t.userId || '') + '" data-subject="' + escapeHtml(t.subject || '') + '" style="margin-top:0.75rem; display:flex; gap:0.5rem; flex-wrap:wrap;">' +
+              '<input type="text" class="staff-reply-input" placeholder="Schrijf antwoord aan klant..." required style="flex:1; min-width:200px;" />' +
+              '<button type="submit" class="btn btn-sm">Antwoord sturen</button>' +
+            '</form>'
+          : '<div class="closed-ticket-notice">Ticket gesloten — reageren is uitgeschakeld. Dit ticket wordt na 30 seconden automatisch verwijderd.</div>';
+
+        return (
+          '<div class="item-box">' +
+            '<div class="item-header">' +
+              '<div><strong>' + escapeHtml(t.subject) + '</strong> — <span style="color:var(--ink-muted);">' + escapeHtml(t.userEmail || '') + '</span></div>' +
+              '<div style="display:flex; gap:0.5rem; align-items:center; flex-wrap:wrap;">' +
+                '<span class="status-chip ' + (isClosed ? 'closed' : '') + '">' + escapeHtml(t.status || 'open') + '</span>' +
+                (!isClosed
+                  ? '<button type="button" class="btn btn-danger close-ticket-btn" data-ticket-id="' + escapeHtml(t.id) + '" data-uid="' + escapeHtml(t.userId || '') + '" data-subject="' + escapeHtml(t.subject || '') + '">Sluit ticket</button>'
+                  : '') +
+              '</div>' +
+            '</div>' +
+            '<div class="ticket-thread">' + msgsHtml + '</div>' +
+            replySectionHtml +
+          '</div>'
+        );
+      }).join('');
+
+      container.querySelectorAll('.close-ticket-btn').forEach((btn) => {
+        btn.addEventListener('click', async function () {
+          const ticketId = this.getAttribute('data-ticket-id');
+          const targetUid = this.getAttribute('data-uid');
+          const subject = this.getAttribute('data-subject');
+          const staffLabel = getStaffDisplayName();
+          this.disabled = true;
+          this.textContent = 'Sluiten...';
+
+          const ticket = allTickets.find((x) => x.id === ticketId);
+          const currentMsgs = ticket ? (Array.isArray(ticket.messages) ? ticket.messages : Object.values(ticket.messages || {})) : [];
+          const closedAt = Date.now();
+          currentMsgs.push({
+            sender: 'staff',
+            senderName: staffLabel,
+            text: 'Dit ticket is gesloten door ' + staffLabel + ' en wordt over 30 seconden verwijderd.',
+            timestamp: closedAt
+          });
+
+          await update(ref(db, 'tickets/' + ticketId), {
+            status: 'gesloten',
+            closedAt,
+            messages: currentMsgs
+          });
+
+          if (targetUid) {
+            await pushUserNotification(targetUid, 'Je ticket "' + subject + '" is gesloten door ' + staffLabel + ' en wordt over 30 seconden verwijderd.');
+          }
+
+          if (!ticketDeletionTimers.has(ticketId)) {
+            const timerId = setTimeout(() => {
+              ticketDeletionTimers.delete(ticketId);
+              deleteClosedTicket(ticketId);
+            }, TICKET_DELETE_DELAY_MS);
+            ticketDeletionTimers.set(ticketId, timerId);
+          }
+        });
+      });
+
+      container.querySelectorAll('.staff-reply-form').forEach((f) => {
+        f.addEventListener('submit', async function (ev) {
+          ev.preventDefault();
+          const ticketId = this.getAttribute('data-ticket-id');
+          const ticket = allTickets.find((x) => x.id === ticketId);
+          if (!ticket || ticket.status === 'gesloten') return;
+
+          const targetUid = this.getAttribute('data-uid');
+          const subject = this.getAttribute('data-subject');
+          const input = this.querySelector('.staff-reply-input');
+          const text = input.value.trim();
+          if (!text) return;
+
+          const staffLabel = getStaffDisplayName();
+          const currentMsgs = Array.isArray(ticket.messages) ? ticket.messages : Object.values(ticket.messages || {});
+          currentMsgs.push({
+            sender: 'staff',
+            senderName: staffLabel,
+            text,
+            timestamp: Date.now()
+          });
+
+          await update(ref(db, 'tickets/' + ticketId), { messages: currentMsgs, status: 'beantwoord' });
+          if (targetUid) {
+            await pushUserNotification(targetUid, staffLabel + ' heeft geantwoord op je ticket: "' + subject + '".');
+          }
+          input.value = '';
+        });
+      });
+    }
+
+    let unsubUserProfile = null;
+    let unsubUserNotifs = null;
+
+    onAuthStateChanged(auth, (user) => {
+      currentUser = user;
+      if (unsubUserProfile) { unsubUserProfile(); unsubUserProfile = null; }
+      if (unsubUserNotifs) { unsubUserNotifs(); unsubUserNotifs = null; }
+
+      if (user) {
+        if (isStaffAccount(user)) {
+          staffSessionActive = true;
+        }
+        document.getElementById('custCurrentEmailLabel').textContent = 'Ingelogd als ' + (user.email || '');
+        document.getElementById('profEmail').value = user.email || '';
+
+        unsubUserProfile = onValue(ref(db, 'users/' + user.uid), (snap) => {
+          const data = snap.val() || {};
+          userProfile = {
+            name: data.name || '',
+            phone: data.phone || '',
+            email: data.email || user.email || '',
+            remindersEnabled: data.remindersEnabled !== false
+          };
+          document.getElementById('custWelcomeTitle').textContent = 'Welkom, ' + (userProfile.name || user.email);
+          document.getElementById('profName').value = userProfile.name;
+          document.getElementById('profPhone').value = userProfile.phone;
+          document.getElementById('profEmail').value = userProfile.email;
+          document.getElementById('profRemindersEnabled').checked = userProfile.remindersEnabled;
+          if (!document.getElementById('parentName').value) {
+            document.getElementById('parentName').value = userProfile.name;
+          }
+          if (!document.getElementById('phone').value) {
+            document.getElementById('phone').value = userProfile.phone;
+          }
+          checkFifteenMinuteReminders();
+          syncAuthUI();
+          renderStaffTickets();
+        }, () => {});
+
+        unsubUserNotifs = onValue(ref(db, 'notifications/' + user.uid), (snap) => {
+          const val = snap.val();
+          const prevIds = new Set(userNotifications.map((x) => x.id));
+          userNotifications = val ? Object.entries(val).map(([id, item]) => ({ id, ...item })) : [];
+          renderNotifications();
+          const newestUnread = userNotifications.find((n) => !n.read && !prevIds.has(n.id));
+          if (newestUnread && userProfile.remindersEnabled) {
+            showBannerAlert(newestUnread.message);
+          }
+        }, () => {});
+
+        renderCustomerBookings();
+        renderCustomerTickets();
+      } else {
+        staffSessionActive = false;
+        userNotifications = [];
+        renderNotifications();
+      }
+
+      syncAuthUI();
+    });
+  </script>
+</body>
+</html>
